@@ -23,7 +23,9 @@ const userValidation = Joi.object({
         "string.min": "password must be at least 8 characters long",
         "any.required": "password is required from the user",
         "string.pattern": "password must contain at least one lowercase letter, one uppercase letter, one number, and one special character"
-    })
+    }),
+    isConfermed: Joi.boolean().optional(),
+    role: Joi.string().valid("user", "admin").optional()
 })
 
 export default userValidation
